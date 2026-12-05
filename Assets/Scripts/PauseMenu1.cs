@@ -24,10 +24,14 @@ public class PauseMenu1 : MonoBehaviour
             if(isPaused)
             {
                 ResumeGame();
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
             }
             else
             {
                 PauseGame();
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
             }
         }
     }
@@ -44,12 +48,14 @@ public class PauseMenu1 : MonoBehaviour
         pauseMenu.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
     public void Exit()
     {
         Time.timeScale = 1f;
         // Finalize this: Either load the gameplay directly or the start scene
         // SceneManager.LoadScene(0);
-        SceneManager.LoadScene("New Gameplay (Jacky)");
+        SceneManager.LoadScene("Newest Gameplay");
     }
 }

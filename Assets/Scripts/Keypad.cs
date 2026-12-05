@@ -1,4 +1,3 @@
-using Palmmedia.ReportGenerator.Core.Parser.Analysis;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -33,6 +32,7 @@ public class Keypad : MonoBehaviour
             Ans.text = "Correct";
             Door.SetBool("Open", true);
             gameObject.SetActive(false);
+            Destroy(gameObject); 
             //Door.rbDoor.AddRelativeTorque(new Vector3(0, 0, 20f));
         }
         else

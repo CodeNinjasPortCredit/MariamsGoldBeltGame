@@ -35,9 +35,22 @@ public class Interectable : MonoBehaviour
 
     public float radius;
 
+    public bool started = false;
+
     // Update is called once per frame
+
+    public void TurnOffKeyPad()
+    {
+        keypad.SetActive(false);
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
     void Update()
     {
+        if (!started) {
+            reminder.text = "";
+            return;
+        }
         if (transform.tag == "MainCamera")
         {
             Debug.DrawRay(head.position, transform.TransformDirection(Vector3.forward) * maxDistance, Color.red);
@@ -97,14 +110,14 @@ public class Interectable : MonoBehaviour
                 if (!inventory_manager.HasItem("Key") && hit.collider.gameObject.transform.parent.gameObject.name == "Door")
                 {
                     reminder.text = "Find the Key to open the Door.";
-                    keypad.SetActive(false);
+                    TurnOffKeyPad(); 
                 }
                 if (Input.GetKeyDown(KeyCode.E) && inventory_manager.HasItem("BlackKey"))
                 {
                     if (hit.collider.gameObject.transform.parent.gameObject.name == "Door1")
                     {
-                        hit.collider.gameObject.transform.parent.gameObject.GetComponent<Animator>().SetBool("Open", true);
-                        hit.collider.gameObject.layer = LayerMask.NameToLayer("Default");
+                        // Newley added code to open the door
+                        hit.collider.gameObject.SetActive(false);
 
                     }
                 }
@@ -112,9 +125,8 @@ public class Interectable : MonoBehaviour
                 {
                     if (hit.collider.gameObject.transform.parent.gameObject.name == "Door2")
                     {
-                        hit.collider.gameObject.transform.parent.gameObject.GetComponent<Animator>().SetBool("Open", true);
-                        hit.collider.gameObject.layer = LayerMask.NameToLayer("Default");
-
+                        // Newley added code to open the door
+                        hit.collider.gameObject.SetActive(false);   
                     }
                 }
                 else if (inventory_manager.HasItem("Key") && hit.collider.gameObject.transform.parent.gameObject.name == "Door")
@@ -125,7 +137,7 @@ public class Interectable : MonoBehaviour
                 if (!inventory_manager.HasItem("BlackKey") && hit.collider.gameObject.transform.parent.gameObject.name == "Door1")
                 {
                     reminder.text = "Find the Black Key to open the Door.";
-                    keypad.SetActive(false);
+                    TurnOffKeyPad();
                 }
                 else if (inventory_manager.HasItem("BlackKey") && hit.collider.gameObject.transform.parent.gameObject.name == "Door1")
                 {
@@ -135,7 +147,7 @@ public class Interectable : MonoBehaviour
                 if (!inventory_manager.HasItem("SilverKey") && hit.collider.gameObject.transform.parent.gameObject.name == "Door2")
                 {
                     reminder.text = "Find the Silver Key to open the Door.";
-                    keypad.SetActive(false);
+                    TurnOffKeyPad();
                 }
                 else if (inventory_manager.HasItem("SilverKey") && hit.collider.gameObject.transform.parent.gameObject.name == "Door2")
                 {
@@ -146,10 +158,14 @@ public class Interectable : MonoBehaviour
                 {
                     reminder.text = "Input the password to open the door";
                     keypad.SetActive(true);
+
+                    Cursor.lockState = CursorLockMode.None;
+                    Cursor.visible = true; 
+
                 }
                 else if (hit.collider.gameObject.transform.parent.gameObject.name != "PasswordDoor")
                 {
-                    keypad.SetActive(false);
+                    TurnOffKeyPad();
                 }
 
                 // Check if E is pressed down
@@ -168,8 +184,7 @@ public class Interectable : MonoBehaviour
                 {
                     if (hit.collider.gameObject.transform.parent.gameObject.name == "Door")
                     {
-                        hit.collider.gameObject.transform.parent.gameObject.GetComponent<Animator>().SetBool("Open", true);
-                        hit.collider.gameObject.layer = LayerMask.NameToLayer("Default");
+                        hit.collider.gameObject.SetActive(false);
                     }
                 }
             }
